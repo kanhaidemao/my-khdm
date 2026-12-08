@@ -1,15 +1,15 @@
 import SectionHead from './SectionHead'
 import LazyMount from './LazyMount'
 import ChromaGrid from './react-bits/ChromaGrid'
-import { projects } from '../data/portfolio'
+import { getProjectListPath, projects } from '../data/portfolio'
 
 const chromaItems = projects.map((p) => ({
   image: p.image.replace('/900/1200', '/640/480'),
-  title: p.name,
+  title: p.listName || p.name,
   subtitle: p.tags,
-  url: p.link && p.link !== '#' ? p.link : undefined,
+  to: getProjectListPath(p),
   accent: p.accent,
-  alt: `${p.name} — ${p.tags}`,
+  alt: `${p.listName || p.name} — ${p.tags}`,
 }))
 
 export default function WorkSection() {

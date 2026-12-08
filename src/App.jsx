@@ -1,24 +1,20 @@
-import { usePageEffects } from './hooks/usePageEffects'
-import AppHeader from './components/AppHeader'
-import HeroSection from './components/HeroSection'
-import AboutSection from './components/AboutSection'
-import SkillsSection from './components/SkillsSection'
-import WorkSection from './components/WorkSection'
-import ContactSection from './components/ContactSection'
-import AppFooter from './components/AppFooter'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import ScrollToTop from './components/ScrollToTop'
+import { RouteTransitionProvider } from './components/RouteTransition'
+import HomePage from './pages/HomePage'
+import ProjectSeriesPage from './pages/ProjectSeriesPage'
+import ProjectDetailPage from './pages/ProjectDetailPage'
 
 export default function App() {
-  usePageEffects()
   return (
-    <>
-      <div className="scroll-progress" />
-      <AppHeader />
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <WorkSection />
-      <ContactSection />
-      <AppFooter />
-    </>
+    <RouteTransitionProvider>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/series/:slug" element={<ProjectSeriesPage />} />
+        <Route path="/project/:slug" element={<ProjectDetailPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </RouteTransitionProvider>
   )
 }

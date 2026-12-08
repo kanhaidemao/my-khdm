@@ -1,9 +1,12 @@
+import { Link } from 'react-router-dom'
 import { navs } from '../data/portfolio'
 
 export default function AppHeader() {
   return (
     <header>
-      <div className="brand">作品集</div>
+      <Link to="/" className="brand">
+        作品集
+      </Link>
       <ul className="menu">
         {navs.map((n) => (
           <li key={n.href}>

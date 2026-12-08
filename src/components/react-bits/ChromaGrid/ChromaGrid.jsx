@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef } from 'react'
+import { TransitionLink } from '../../RouteTransition'
 import './ChromaGrid.css'
 
 const THEMES = {
@@ -251,6 +252,26 @@ export const ChromaGrid = ({
               <div className="chroma-card-glow" />
             </>
           )
+
+          if (item.to) {
+            return (
+              <TransitionLink
+                key={key}
+                className="chroma-card"
+                data-chroma-area=""
+                style={cardStyle}
+                to={item.to}
+                meta={{
+                  title: item.title,
+                  subtitle: item.subtitle,
+                  accent,
+                  image: item.image
+                }}
+              >
+                {body}
+              </TransitionLink>
+            )
+          }
 
           return item.url ? (
             <a
