@@ -395,6 +395,49 @@
   text-align: right;
 }
 
+/* 小程序等竖屏截图：封面与图集按手机比例展示 */
+.project-page--portrait .project-hero {
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.55fr);
+  align-items: start;
+}
+
+.project-page--portrait .project-hero-media {
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 96px;
+}
+
+.project-page--portrait .project-hero-media img {
+  width: min(100%, 300px);
+  aspect-ratio: 9 / 19;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 18px;
+}
+
+.project-page--portrait .project-hero-glow {
+  inset: 8% 10% -6% 10%;
+}
+
+.project-gallery-grid--portrait {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  justify-items: center;
+  gap: 18px;
+}
+
+.project-gallery-grid--portrait .project-shot {
+  width: 100%;
+  max-width: 240px;
+  border-radius: 16px;
+}
+
+.project-gallery-grid--portrait .project-shot img {
+  aspect-ratio: 9 / 19;
+  object-fit: cover;
+  object-position: top center;
+}
+
 @media (max-width: 900px) {
   .project-hero {
     grid-template-columns: 1fr;
@@ -405,12 +448,29 @@
     order: -1;
   }
 
+  .project-page--portrait .project-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .project-page--portrait .project-hero-media {
+    position: static;
+  }
+
+  .project-page--portrait .project-hero-media img {
+    width: min(100%, 280px);
+    margin: 0 auto;
+  }
+
   .project-highlights {
     grid-template-columns: 1fr;
   }
 
   .project-gallery-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-gallery-grid--portrait {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .project-shot--wide {

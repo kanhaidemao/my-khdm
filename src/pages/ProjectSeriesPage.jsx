@@ -47,7 +47,7 @@ export default function ProjectSeriesPage() {
   return (
     <div
       ref={rootRef}
-      className="series-page"
+      className={`series-page${series.portrait ? ' series-page--portrait' : ''}`}
       style={{ '--series-accent': series.accent }}
     >
       <header className="series-topbar">

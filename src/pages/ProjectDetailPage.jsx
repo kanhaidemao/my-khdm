@@ -54,7 +54,7 @@ export default function ProjectDetailPage() {
   return (
     <div
       ref={rootRef}
-      className="project-page"
+      className={`project-page${project.portrait ? ' project-page--portrait' : ''}`}
       style={{ '--project-accent': project.accent }}
     >
       <header className="project-topbar">
@@ -174,9 +174,12 @@ export default function ProjectDetailPage() {
           <h2>项目图集</h2>
           <p>界面与关键画面</p>
         </div>
-        <div className="project-gallery-grid">
+        <div className={`project-gallery-grid${project.portrait ? ' project-gallery-grid--portrait' : ''}`}>
           {gallery.map((src, i) => (
-            <figure key={src} className={`project-shot ${i === 0 ? 'project-shot--wide' : ''}`}>
+            <figure
+              key={src}
+              className={`project-shot${i === 0 && !project.portrait ? ' project-shot--wide' : ''}`}
+            >
               <img src={src} alt={`${project.name} 截图 ${i + 1}`} loading="lazy" />
             </figure>
           ))}

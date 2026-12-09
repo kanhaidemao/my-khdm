@@ -229,6 +229,25 @@
   color: color-mix(in srgb, var(--card-accent) 85%, #fff);
 }
 
+/* 小程序等竖屏截图：左侧按手机比例展示 */
+.series-page--portrait .series-card {
+  grid-template-columns: 148px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.series-page--portrait .series-card-media {
+  min-height: 0;
+  aspect-ratio: 9 / 19;
+  max-height: 320px;
+  align-self: stretch;
+  background: #0f0f0f;
+}
+
+.series-page--portrait .series-card-media img {
+  object-fit: cover;
+  object-position: top center;
+}
+
 @media (max-width: 900px) {
   .series-grid {
     grid-template-columns: 1fr;
@@ -241,5 +260,15 @@
   .series-card-media {
     min-height: 160px;
     aspect-ratio: 16 / 9;
+  }
+
+  .series-page--portrait .series-card {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .series-page--portrait .series-card-media {
+    min-height: 0;
+    aspect-ratio: 9 / 19;
+    max-height: 260px;
   }
 }
