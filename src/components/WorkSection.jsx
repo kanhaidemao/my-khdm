@@ -1,13 +1,13 @@
 import SectionHead from './SectionHead'
 import LazyMount from './LazyMount'
 import ChromaGrid from './react-bits/ChromaGrid'
-import { getProjectListPath, projects } from '../data/portfolio'
+import { featuredProjects } from '../data/portfolio'
 
-const chromaItems = projects.map((p) => ({
+const chromaItems = featuredProjects.map((p) => ({
   image: p.image.replace('/900/1200', '/640/480'),
   title: p.listName || p.name,
   subtitle: p.tags,
-  to: getProjectListPath(p),
+  to: `/project/${p.slug}`,
   accent: p.accent,
   alt: `${p.listName || p.name} — ${p.tags}`,
 }))

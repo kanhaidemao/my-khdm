@@ -1,0 +1,185 @@
+.skill-dialog-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.skill-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.skill-dialog {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: min(82vh, 720px);
+  overflow: auto;
+  padding: 28px 28px 24px;
+  border-radius: 20px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06), transparent 42%),
+    #121214;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 87, 34, 0.08);
+  color: #fff;
+  animation: skill-dialog-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes skill-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skill-dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.skill-dialog-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.skill-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 36px;
+  margin-bottom: 18px;
+}
+
+.skill-dialog-icon {
+  width: 64px;
+  height: 64px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #fff;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.skill-dialog-kicker {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.skill-dialog-head h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.skill-dialog-summary {
+  margin: 0 0 22px;
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.7;
+  font-size: 0.98rem;
+}
+
+.skill-dialog-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.skill-dialog-panel {
+  padding: 16px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.skill-dialog-panel h4 {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.skill-dialog-panel--pro h4 {
+  color: #7dffa5;
+}
+
+.skill-dialog-panel--con h4 {
+  color: #ffb27a;
+}
+
+.skill-dialog-panel ul {
+  margin: 0;
+  padding-left: 1.05rem;
+  display: grid;
+  gap: 10px;
+}
+
+.skill-dialog-panel li {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.skill-dialog-hint {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 640px) {
+  .skill-dialog-root {
+    padding: 16px;
+    align-items: end;
+  }
+
+  .skill-dialog {
+    width: 100%;
+    max-height: 78vh;
+    padding: 22px 18px 18px;
+    border-radius: 18px 18px 14px 14px;
+  }
+
+  .skill-dialog-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-dialog-icon {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-dialog {
+    animation: none;
+  }
+}

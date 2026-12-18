@@ -1,34 +1,25 @@
 import ShatterType from './react-bits/ShatterType'
-import GridScan from './react-bits/GridScan'
+import GridDistortion from './react-bits/GridDistortion'
 
 export default function HeroSection() {
   return (
     <section className="hero">
-      <div className="hero-gridscan" aria-hidden="true">
-        <GridScan
-          cells={6}
-          depth={2}
-          depthFade={0.55}
-          parallax={0.35}
-          lineThickness={1}
-          lineStyle="solid"
-          points={false}
-          reflection={0.15}
-          shading={0.5}
-          scanDirection="forward"
-          scanDuration={4}
-          scanDelay={4.5}
-          scanWidth={0.7}
-          trail={0.15}
-          glow={0.2}
-          autoScan={false}
-          interactive={false}
-          intro={false}
-          linesColor="#4d4757"
-          scanColor="#5a6570"
-          dpr={1.25}
+      <div className="hero-distortion" aria-hidden="true">
+        <GridDistortion
+          imageSrc={`${import.meta.env.BASE_URL}hero-bg.jpg`}
+          grid={16}
+          radius={0.2}
+          strength={0.18}
+          relaxation={0.95}
+          mode="drag"
+          softness={0.15}
+          chroma={0.08}
+          idle={0.25}
+          clickRipple
+          intro
         />
       </div>
+      <div className="hero-distortion-veil" aria-hidden="true" />
 
       <div className="hero-content">
         <div className="hero-label">前端开发者</div>

@@ -20,41 +20,7 @@ export const skills = [
   { name: 'Node.js / Express', level: '了解', width: '70%' }
 ]
 
-/** Orbit Images 技术栈展示图 */
-export const skillOrbitImages = [
-  {
-    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
-    alt: 'JavaScript'
-  },
-  {
-    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
-    alt: 'TypeScript'
-  },
-  {
-    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg',
-    alt: 'Vue.js'
-  },
-  {
-    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
-    alt: 'React'
-  },
-  {
-    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
-    alt: 'HTML5'
-  },
-  {
-    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg',
-    alt: 'CSS3'
-  },
-  {
-    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg',
-    alt: 'Vite'
-  },
-  {
-    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
-    alt: 'Node.js'
-  }
-]
+export { skillOrbitImages } from './skillIcons'
 
 export const projects = [
   {
@@ -513,209 +479,117 @@ export const projects = [
     name: '移动端 H5',
     listName: '移动端 H5',
     tags: 'H5 · Vue · 移动端体验',
-    image: 'https://picsum.photos/id/1043/900/1200',
+    image: '/projects/risk-steward/01-home.png',
     label: '移动端 H5',
-    accent: '#ffb27a',
+    accent: '#1890ff',
     year: '2024',
     role: '前端开发',
-    summary: '移动端 H5 项目合集，覆盖风控服务、法律咨询与客户运营等场景。',
+    // H5 截图为竖屏，列表与详情按竖版展示
+    portrait: true,
+    summary: '移动端 H5 项目，覆盖企业风控服务、智能获客与个人工作台等场景。',
     description: '以下是我负责参与的移动端 H5 项目，点击即可查看对应项目详情。',
     works: [
       {
         num: '01',
         slug: 'risk-steward',
         name: '风险管家',
-        tags: 'H5 · 企业风控 · 移动服务',
-        image: 'https://picsum.photos/id/1043/900/1200',
-        accent: '#ffb27a',
+        tags: 'H5 · 企业风控 · 智能获客',
+        image: '/projects/risk-steward/01-home.png',
+        accent: '#1890ff',
         year: '2024',
         role: '前端开发',
-        summary: '面向企业风险服务的移动端 H5，方便用户随时查看与处理风险信息。',
+        summary: '企业风控移动端 H5，覆盖首页服务入口、企业检索、智能获客与个人中心。',
         description:
-          '风险管家是企业风控相关的移动端 H5 应用，围绕风险提醒、事项查看与服务触达提供轻量高效的移动体验。我负责核心页面开发与交互实现，优化信息层级、加载反馈与低端机可用性，保障用户在移动场景下也能快速完成关键操作。',
+          '风险管家是面向企业风险服务的移动端 H5 应用，围绕企业名称检索、风险扫描与财务预警、智能获客拓客、关注企业动态更新，以及「我的」应用服务中心提供完整移动端能力。我负责核心业务页面开发与交互实现，优化信息层级、底部导航与列表可读性，保障用户在手机端也能快速完成查企、获客与风控相关操作。',
         highlights: [
           {
-            title: '风险信息触达',
-            text: '将关键风险提醒与事项清晰呈现，降低移动端阅读成本。'
+            title: '首页服务聚合',
+            text: '品牌首屏与搜索入口结合多宫格服务（分析报告、风险扫描、财务预警等），并展示关注企业更新动态。'
           },
           {
-            title: '轻量服务流程',
-            text: '梳理移动端查看与处理路径，提升操作效率。'
+            title: '企业检索列表',
+            text: '支持关键词搜索，卡片展示存续状态、行业标签、法人/注册资本/注册日期，以及关注操作。'
           },
           {
-            title: '体验适配优化',
-            text: '针对不同机型做布局与性能优化，保证流畅可用。'
+            title: '智能获客',
+            text: '优选企业库、新设企业、地图拓客等多 Tab，配合地区与业务筛选、热门推荐与企业库列表收藏。'
+          },
+          {
+            title: '我的 · 应用服务',
+            text: '聚合分析报告、风险监控、财报识别、成员管理等应用与工具入口，形成个人工作台。'
           }
         ],
         responsibilities: [
           {
-            title: 'H5 页面开发',
-            text: '完成风险管家主要业务页面与交互逻辑实现。'
+            title: '首页与底部导航',
+            text: '完成首页 Hero、搜索、服务宫格、更新动态列表，以及凸起中心按钮的底部 Tab 栏。'
           },
           {
-            title: '移动端体验优化',
-            text: '优化首屏加载、状态反馈与信息可读性。'
+            title: '企业列表与关注',
+            text: '实现企业搜索结果卡片、状态标签、三列基础信息与关注/他人关注状态切换。'
+          },
+          {
+            title: '智能获客模块',
+            text: '落地多 Tab 拓客场景、筛选条、热门推荐轮播与企业库列表交互。'
+          },
+          {
+            title: '个人中心服务台',
+            text: '实现应用服务与其他工具多宫格入口，支撑账号信息与常用能力快捷触达。'
           }
         ],
         gallery: [
-          'https://picsum.photos/id/1043/1400/900',
-          'https://picsum.photos/id/1060/1400/900',
-          'https://picsum.photos/id/1062/1400/900'
-        ]
-      },
-      {
-        num: '02',
-        slug: 'lawyer-direct-chat',
-        name: '律师直聊',
-        tags: 'H5 · 即时咨询 · 法律服务',
-        image: 'https://picsum.photos/id/1060/900/1200',
-        accent: '#ff9a5c',
-        year: '2024',
-        role: '前端开发',
-        summary: '法律咨询类 H5，支持用户快速发起咨询并与律师沟通。',
-        description:
-          '律师直聊是面向法律咨询场景的移动端 H5，帮助用户快速触达律师服务并完成在线沟通。我负责咨询入口、会话相关页面与关键转化路径的前端实现，强调流程短、反馈快、信息清楚，提升咨询发起与持续沟通体验。',
-        highlights: [
-          {
-            title: '快速发起咨询',
-            text: '缩短从进入到发起咨询的路径，降低使用门槛。'
-          },
-          {
-            title: '沟通流程体验',
-            text: '优化会话与状态提示，保证沟通过程清晰可跟进。'
-          },
-          {
-            title: '转化路径打磨',
-            text: '围绕咨询转化优化页面节奏与操作引导。'
-          }
-        ],
-        responsibilities: [
-          {
-            title: '咨询链路开发',
-            text: '实现咨询入口、沟通相关页面与状态反馈。'
-          },
-          {
-            title: '交互细节优化',
-            text: '打磨表单、提示与跳转细节，提升转化顺畅度。'
-          }
-        ],
-        gallery: [
-          'https://picsum.photos/id/1060/1400/900',
-          'https://picsum.photos/id/1043/1400/900',
-          'https://picsum.photos/id/1062/1400/900'
-        ]
-      },
-      {
-        num: '03',
-        slug: 'kehu-yi',
-        name: '客户易',
-        tags: 'H5 · 客户运营 · 移动端',
-        image: 'https://picsum.photos/id/1062/900/1200',
-        accent: '#ffc07a',
-        year: '2024',
-        role: '前端开发',
-        summary: '客户运营类移动端 H5，支撑客户触达、跟进与服务管理。',
-        description:
-          '客户易面向客户运营与服务跟进场景，通过移动端 H5 提供客户信息查看、跟进操作与服务触达能力。我负责核心页面搭建与流程优化，关注列表效率、详情可读性与操作便捷性，让业务人员在手机端也能高效完成客户管理动作。',
-        highlights: [
-          {
-            title: '客户信息管理',
-            text: '优化客户列表与详情展示，方便快速定位关键信息。'
-          },
-          {
-            title: '跟进操作闭环',
-            text: '支持移动端跟进与服务动作，提升外勤与即时处理效率。'
-          },
-          {
-            title: '运营体验优化',
-            text: '减少冗余步骤，强化高频操作可达性。'
-          }
-        ],
-        responsibilities: [
-          {
-            title: '业务页面实现',
-            text: '完成客户易主要列表、详情与操作页面开发。'
-          },
-          {
-            title: '流程体验优化',
-            text: '优化跟进路径与交互反馈，提升移动端作业效率。'
-          }
-        ],
-        gallery: [
-          'https://picsum.photos/id/1062/1400/900',
-          'https://picsum.photos/id/1043/1400/900',
-          'https://picsum.photos/id/1060/1400/900'
+          '/projects/risk-steward/01-home.png',
+          '/projects/risk-steward/02-acquire.png',
+          '/projects/risk-steward/04-enterprise.png',
+          '/projects/risk-steward/03-mine.png'
         ]
       }
     ]
-  },
-  {
-    num: '05',
-    slug: 'design-system',
-    name: '设计系统与组件库',
-    tags: 'React · Storybook · Design Tokens',
-    image: 'https://picsum.photos/id/1044/900/1200',
-    label: '设计系统与组件库',
-    accent: '#7cc4ff',
-    year: '2024',
-    role: '组件库建设',
-    description:
-      '从 Design Tokens 出发搭建跨业务组件库，覆盖表单、反馈、导航等高频场景，并配套文档站点与视觉回归流程。',
-    demoUrl: 'https://example.com/design-system',
-    gallery: [
-      'https://picsum.photos/id/1044/1400/900',
-      'https://picsum.photos/id/1070/1400/900',
-      'https://picsum.photos/id/1074/1400/900'
-    ]
-  },
-  {
-    num: '06',
-    slug: 'personal-portfolio',
-    name: '个人作品集站点',
-    tags: 'React · Vite · 动效交互',
-    image: 'https://picsum.photos/id/1040/900/1200',
-    label: '个人作品集站点',
-    accent: '#ff7eb6',
-    year: '2025',
-    role: '独立设计开发',
-    description:
-      '个人品牌站点，融合 3D/动效组件与内容叙事，强调第一屏气质与作品展示路径，兼顾性能与可访问性。',
-    demoUrl: 'https://example.com/personal-portfolio',
-    gallery: [
-      'https://picsum.photos/id/1040/1400/900',
-      'https://picsum.photos/id/1080/1400/900',
-      'https://picsum.photos/id/1084/1400/900'
-    ]
   }
 ]
+
+/** 把系列里的子项目摊平，供首页作品区与详情页切换使用 */
+export function flattenProjects(list = projects) {
+  const items = []
+  for (const series of list) {
+    if (series.works?.length) {
+      for (const work of series.works) {
+        items.push({
+          ...work,
+          portrait: work.portrait ?? series.portrait,
+          listName: work.listName || work.name,
+          label: work.label || work.name
+        })
+      }
+    } else {
+      items.push(series)
+    }
+  }
+  return items.map((p, i) => ({
+    ...p,
+    num: String(i + 1).padStart(2, '0')
+  }))
+}
+
+export const featuredProjects = flattenProjects()
 
 export function getSeriesBySlug(slug) {
   return projects.find((p) => p.slug === slug && p.works?.length)
 }
 
 export function getProjectBySlug(slug) {
-  for (const series of projects) {
-    if (series.slug === slug && !series.works?.length) return series
-    const work = series.works?.find((w) => w.slug === slug)
-    if (work) {
-      return {
-        ...work,
-        seriesSlug: series.slug,
-        seriesName: series.name,
-        siblings: series.works,
-        portrait: work.portrait ?? series.portrait
-      }
-    }
-    if (series.slug === slug) {
-      // 系列本身不是详情页对象
-      return null
-    }
+  const all = featuredProjects
+  const index = all.findIndex((p) => p.slug === slug)
+  if (index < 0) return null
+  return {
+    ...all[index],
+    siblings: all
   }
-  return null
 }
 
 export function getProjectListPath(project) {
-  return project.works?.length ? `/series/${project.slug}` : `/project/${project.slug}`
+  if (project.works?.length) return `/series/${project.slug}`
+  return `/project/${project.slug}`
 }
 
 export const socials = [
